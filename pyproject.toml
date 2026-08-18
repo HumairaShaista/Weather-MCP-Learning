@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weather-mcp-learning"
+version = "0.1.0"
+description = "A progressive learning project: plain LLM → weather API → MCP server → MCP client"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai",
+    "httpx",
+    "pydantic-settings",
+    "mcp",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "mcp[cli]",
+]
+
+[project.scripts]
+plain-llm = "app.plain_llm_app:main"
+direct-weather = "app.direct_weather_app:main"
+weather-mcp-server = "app.mcp_server:main"
+basic-mcp-client = "app.basic_mcp_client:main"
+mcp-agent = "app.mcp_agent:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]

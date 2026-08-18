@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "weather-learning-server": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "app.mcp_server"],
+      "cwd": ".",
+      "env": {
+        "PYTHONPATH": "."
+      }
+    }
+  }
+}
